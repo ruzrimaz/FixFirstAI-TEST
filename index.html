@@ -1,667 +1,996 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home | FixFirst AI</title>
-  <meta name="description" content="FixFirst AI is a student business concept for household appliance repairs in Sri Lanka.">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FixFirst AI | Repair Before You Replace</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F7F9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+
+        header {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 7%;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px #00000015;
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: #183B56;
+        }
+
+        .brand span {
+            color: #26966A;
+        }
+
+        .logo {
+            width: 230px;
+            max-width: 100%;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #183B56;
+            margin: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: #26966A;
+        }
+
+        /* Home Section */
+
+        .hero {
+            background: linear-gradient(135deg, #183B56, #26966A);
+            color: white;
+            padding: 90px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero-image {
+            flex: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .tag {
+            background: #ffffff25;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 13px;
+        }
+
+        .button {
+            background: #F4A340;
+            color: #183B56;
+            padding: 14px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .button:hover {
+            background: white;
+        }
+
+        /* General Sections */
+
+        section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #183B56;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            max-width: 800px;
+            margin: 0 auto 35px;
+            text-align: center;
+            color: #666;
+        }
+
+        .white-section {
+            background: white;
+        }
+
+        /* Feature Cards */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            border-top: 4px solid #26966A;
+            box-shadow: 0 4px 15px #0000000D;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #183B56;
+            margin-bottom: 12px;
+        }
+
+        .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        /* How It Works */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step {
+            text-align: center;
+            background: #F5F7F9;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .number {
+            width: 50px;
+            height: 50px;
+            background: #26966A;
+            color: white;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            color: #183B56;
+            margin-bottom: 10px;
+        }
+
+        /* Product Mockups */
+
+        .mockup {
+            width: 100%;
+            max-width: 1100px;
+            display: block;
+            margin: 25px auto;
+            border-radius: 12px;
+        }
+
+        /* Price Comparison */
+
+        .comparison {
+            display: flex;
+            gap: 25px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .price-card {
+            flex: 1;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .repair {
+            background: #E1F3EA;
+            color: #183B56;
+        }
+
+        .replace {
+            background: #FFF0DC;
+            color: #183B56;
+        }
+
+        .price {
+            font-size: 35px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .difference {
+            text-align: center;
+            margin: 25px;
+            color: #183B56;
+        }
+
+        .difference h2 {
+            font-size: 32px;
+            color: #26966A;
+        }
+
+        .notice {
+            background: #FFF2DF;
+            padding: 15px;
+            border-left: 4px solid #F4A340;
+            border-radius: 5px;
+            font-size: 14px;
+            margin: 20px 0;
+        }
+
+        /* Marketing Poster */
+
+        .poster {
+            width: 450px;
+            max-width: 100%;
+            display: block;
+            margin: 25px auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px #00000015;
+        }
+
+        /* Brand Colours */
+
+        .colours {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .colour {
+            width: 180px;
+            padding: 30px 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .navy {
+            background: #183B56;
+            color: white;
+        }
+
+        .green {
+            background: #26966A;
+            color: white;
+        }
+
+        .orange {
+            background: #F4A340;
+            color: #183B56;
+        }
+
+        /* Contact Form */
+
+        .contact-form {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        fieldset {
+            border: none;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #183B56;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DDD;
+            border-radius: 6px;
+            margin-top: 5px;
+            font-family: Arial, sans-serif;
+        }
+
+        button {
+            background: #26966A;
+            color: white;
+            padding: 14px;
+            width: 100%;
+            border: none;
+            border-radius: 7px;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        button:disabled {
+            background: #888;
+            cursor: not-allowed;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #183B56;
+            color: white;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        footer h2 {
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive Design */
+
+        @media(max-width: 768px) {
+
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                text-align: center;
+                margin-top: 15px;
+            }
+
+            nav a {
+                margin: 7px;
+                font-size: 13px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 6%;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .comparison {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 40px 6%;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+        }
+
+        @media(max-width: 420px) {
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
 </head>
+
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="FixFirst AI home">
-        <span class="logo-mark" aria-hidden="true">F<span>+</span></span>
-        <span>FixFirst <span class="logo-ai">AI</span><small>Repair Before You Replace</small></span>
-      </a>
-      <nav aria-label="Main navigation">
-          <a href="index.html" class="active" aria-current="page">Home</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="why-fixfirst.html">Why FixFirst</a>
-          <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
 
-  <main class="container">
-    <div class="notice"><strong>Student project:</strong> FixFirst AI is a student business concept for Sri Lanka. It has not been launched.</div>
-<section class="hero">
-  <div>
-    <p class="eyebrow">A REPAIR ASSISTANCE CONCEPT FOR SRI LANKA</p>
-    <h1>Repair Before You Replace</h1>
-    <p>FixFirst AI is a proposed mobile-friendly service to help households describe appliance problems, compare repair costs and keep repair records.</p>
-    <p>The idea is to help you make a better-informed decision before buying a new appliance.</p>
-    <div class="actions">
-      <a class="button" href="how-it-works.html">See how it works</a>
-      <a class="button secondary" href="why-fixfirst.html">Why FixFirst?</a>
-    </div>
-  </div>
-  <div class="example-panel">
-    <p class="eyebrow">ILLUSTRATIVE EXAMPLE ONLY</p>
-    <h2>Repair or replace?</h2>
-    <p>Imagine a washing machine has stopped working.</p>
-    <div class="price-row"><span>Sample repair quotation</span><strong>LKR 12,000</strong></div>
-    <div class="price-row"><span>Sample replacement price</span><strong>LKR 65,000</strong></div>
-    <p class="small">These are demonstration figures, not actual market prices. A technician should confirm the fault and repair cost.</p>
-  </div>
-</section>
+    <!-- Navigation Bar -->
 
-<section class="section">
-  <h2>What FixFirst AI is designed to do</h2>
-  <div class="card-grid">
-    <article class="info-card">
-      <h3>Describe the problem</h3>
-      <p>Proposed photo, text and voice support in Sinhala, Tamil and English.</p>
-    </article>
-    <article class="info-card">
-      <h3>Compare your options</h3>
-      <p>Review a technician's quotation alongside a replacement price before deciding.</p>
-    </article>
-    <article class="info-card">
-      <h3>Keep repair records</h3>
-      <p>Use a proposed Digital Repair Passport to keep maintenance and warranty details together.</p>
-    </article>
-  </div>
-</section>
-  </main>
+    <header>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p><strong>FixFirst AI</strong> &middot; Repair Before You Replace</p>
-      <p>Diploma assignment &middot; Sri Lanka &middot; Demonstration only</p>
-    </div>
-  </footer>
+        <div class="brand">
+            FixFirst <span>AI</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Home Section -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <span class="tag">
+                AI-Powered Business Concept | Sri Lanka
+            </span>
+
+            <h1>Repair Before<br>You Replace.</h1>
+
+            <p>
+                A smarter way to explore household
+                appliance repair options, communicate
+                with technicians and compare repair costs.
+            </p>
+
+            <a href="#features" class="button">
+                Explore FixFirst AI
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="images/app-mockup.jpg"
+                 alt="FixFirst AI application concept">
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+
+    <section class="white-section" id="about">
+
+        <h2 class="section-title">About FixFirst AI</h2>
+
+        <p class="description">
+            FixFirst AI is a proposed AI-powered household
+            appliance repair assistance platform designed
+            for Sri Lankan households.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="icon">⚠️</div>
+
+                <h3>The Problem</h3>
+
+                <p>
+                    Customers may experience difficulties
+                    finding technicians, explaining appliance
+                    problems and understanding repair costs.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">💡</div>
+
+                <h3>Our Solution</h3>
+
+                <p>
+                    AI helps customers prepare clear repair
+                    requests and compare repair and replacement
+                    options.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">🎯</div>
+
+                <h3>Our Target Market</h3>
+
+                <p>
+                    Sri Lankan households, independent
+                    appliance repair technicians and local
+                    repair businesses.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features Section -->
+
+    <section id="features">
+
+        <h2 class="section-title">Our Product Features</h2>
+
+        <p class="description">
+            Simple technology designed to support
+            everyday appliance repair decisions.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">📷</div>
+                <h3>Smart Appliance Input</h3>
+                <p>
+                    Upload a photograph and describe
+                    your appliance problem.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌐</div>
+                <h3>Multilingual AI Assistant</h3>
+                <p>
+                    Proposed support for Sinhala,
+                    Tamil and English through text
+                    or voice messages.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔧</div>
+                <h3>Technician Connection</h3>
+                <p>
+                    Share structured repair requests
+                    with local appliance technicians.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📊</div>
+                <h3>Repair Decision Card</h3>
+                <p>
+                    Compare repair quotations with
+                    the cost of replacing appliances.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📋</div>
+                <h3>Digital Repair Passport</h3>
+                <p>
+                    Maintain appliance maintenance
+                    history and warranty information.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🛡️</div>
+                <h3>Safety First</h3>
+                <p>
+                    Professional technicians remain
+                    responsible for technical diagnosis
+                    and electrical repairs.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- How It Works Section -->
+
+    <section class="white-section" id="how-it-works">
+
+        <h2 class="section-title">How It Works</h2>
+
+        <p class="description">
+            Four simple steps to explore your repair options.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="number">1</div>
+
+                <h3>Select Appliance</h3>
+
+                <p>
+                    Choose your damaged household appliance.
+                </p>
+
+            </div>
+
+            <div class="step">
+
+                <div class="number">2</div>
+
+                <h3>Describe Problem</h3>
+
+                <p>
+                    Upload a photo and explain the issue.
+                </p>
+
+            </div>
+
+            <div class="step">
+
+                <div class="number">3</div>
+
+                <h3>Contact Technician</h3>
+
+                <p>
+                    Review and share your AI-generated
+                    repair request.
+                </p>
+
+            </div>
+
+            <div class="step">
+
+                <div class="number">4</div>
+
+                <h3>Compare Options</h3>
+
+                <p>
+                    Compare the technician's quotation
+                    with replacement costs.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Repair Comparison Section -->
+
+    <section id="comparison">
+
+        <h2 class="section-title">Repair or Replace?</h2>
+
+        <p class="description">
+            Example cost comparison for a washing machine.
+        </p>
+
+        <div class="comparison">
+
+            <div class="price-card repair">
+
+                <div class="icon">🔧</div>
+
+                <h3>Repair Quotation</h3>
+
+                <div class="price">LKR 12,000</div>
+
+                <p>Example technician quotation</p>
+
+            </div>
+
+            <div class="price-card replace">
+
+                <div class="icon">🛒</div>
+
+                <h3>Replacement Cost</h3>
+
+                <div class="price">LKR 65,000</div>
+
+                <p>Example new appliance price</p>
+
+            </div>
+
+        </div>
+
+        <div class="difference">
+
+            <p>Example Upfront Cost Difference</p>
+
+            <h2>LKR 53,000</h2>
+
+        </div>
+
+        <div class="notice">
+            All prices are hypothetical demonstration data.
+            Customers should also consider appliance age,
+            safety, warranty and professional advice.
+        </div>
+
+    </section>
+
+
+    <!-- Product Portfolio -->
+
+    <section class="white-section" id="portfolio">
+
+        <h2 class="section-title">Product Design Portfolio</h2>
+
+        <p class="description">
+            Proposed mobile application interface designs
+            developed for the FixFirst AI student project.
+        </p>
+
+        <img src="images/app-mockup.jpg"
+             alt="Four FixFirst AI application mockups"
+             class="mockup">
+
+        <div class="notice">
+            These mobile application screens are design
+            concepts only. All displayed information
+            is demonstration data.
+        </div>
+
+    </section>
+
+
+    <!-- Brand Identity -->
+
+    <section id="branding">
+
+        <h2 class="section-title">Our Brand Identity</h2>
+
+        <p class="description">
+            A simple visual identity representing
+            trust, repair and sustainability.
+        </p>
+
+        <div style="text-align:center; margin-bottom:30px;">
+
+            <img src="images/logo.jpg"
+                 alt="FixFirst AI final logo"
+                 class="logo">
+
+        </div>
+
+        <div class="colours">
+
+            <div class="colour navy">
+                Deep Navy<br>
+                #183B56<br>
+                Trust
+            </div>
+
+            <div class="colour green">
+                Repair Green<br>
+                #26966A<br>
+                Sustainability
+            </div>
+
+            <div class="colour orange">
+                Warm Orange<br>
+                #F4A340<br>
+                Innovation
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Marketing Poster -->
+
+    <section class="white-section" id="marketing">
+
+        <h2 class="section-title">Marketing Poster</h2>
+
+        <p class="description">
+            Introducing FixFirst AI to Sri Lankan households
+            through simple and consistent marketing.
+        </p>
+
+        <img src="images/poster.jpg"
+             alt="FixFirst AI marketing poster"
+             class="poster">
+
+    </section>
+
+
+    <!-- Business Model -->
+
+    <section id="business-model">
+
+        <h2 class="section-title">Our Business Model</h2>
+
+        <p class="description">
+            A proposed freemium business model
+            supporting households and repair businesses.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Household Customers</h3>
+
+                <p>
+                    Basic repair assistance and cost
+                    comparison are proposed to be
+                    available free of charge.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Repair Businesses</h3>
+
+                <p>
+                    Optional paid subscriptions for
+                    additional quotation and repair
+                    request management features.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Future Development</h3>
+
+                <p>
+                    Test customer demand, technician
+                    participation and subscription pricing
+                    through a future pilot programme.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+
+    <section class="white-section" id="contact">
+
+        <h2 class="section-title">Contact Us</h2>
+
+        <p class="description">
+            Demonstration enquiry form for FixFirst AI.
+        </p>
+
+        <div class="contact-form">
+
+            <div class="notice">
+                Student assignment demonstration only.
+                This form is disabled and does not collect,
+                store or send personal information.
+            </div>
+
+            <form>
+
+                <fieldset disabled>
+
+                    <label>Your Name</label>
+
+                    <input type="text"
+                           placeholder="Enter your name">
+
+                    <label>Email Address</label>
+
+                    <input type="email"
+                           placeholder="Enter your email">
+
+                    <label>Select Appliance</label>
+
+                    <select>
+                        <option>Select Appliance</option>
+                        <option>Washing Machine</option>
+                        <option>Refrigerator</option>
+                        <option>Rice Cooker</option>
+                        <option>Electric Fan</option>
+                        <option>Microwave Oven</option>
+                    </select>
+
+                    <label>Preferred Language</label>
+
+                    <select>
+                        <option>English</option>
+                        <option>Sinhala</option>
+                        <option>Tamil</option>
+                    </select>
+
+                    <label>Describe Your Problem</label>
+
+                    <textarea rows="5"
+                        placeholder="Describe your appliance problem">
+                    </textarea>
+
+                    <button type="button">
+                        Submit Request - Demo Only
+                    </button>
+
+                </fieldset>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h2>FixFirst AI</h2>
+
+        <p>Repair Before You Replace.</p>
+
+        <p>AI-Powered Household Appliance Repair Concept</p>
+
+        <p>Sri Lanka | AI for Everyone - Capstone Assignment</p>
+
+        <hr style="margin:20px 0; opacity:0.2;">
+
+        <p>
+            Student business concept - Not yet launched.
+        </p>
+
+        <p>&copy; 2026 FixFirst AI - Student Project</p>
+
+    </footer>
+
 </body>
+
 </html>
-
-
-============================================================
-how-it-works.html
-============================================================
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How It Works | FixFirst AI</title>
-  <meta name="description" content="FixFirst AI is a student business concept for household appliance repairs in Sri Lanka.">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="FixFirst AI home">
-        <span class="logo-mark" aria-hidden="true">F<span>+</span></span>
-        <span>FixFirst <span class="logo-ai">AI</span><small>Repair Before You Replace</small></span>
-      </a>
-      <nav aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="how-it-works.html" class="active" aria-current="page">How It Works</a>
-          <a href="why-fixfirst.html">Why FixFirst</a>
-          <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="notice"><strong>Student project:</strong> FixFirst AI is a student business concept for Sri Lanka. It has not been launched.</div>
-<section class="page-heading">
-  <p class="eyebrow">THE PROPOSED CUSTOMER JOURNEY</p>
-  <h1>How It Works</h1>
-  <p>Four simple steps to explain an appliance problem and consider your repair options.</p>
-</section>
-<section class="step-grid" aria-label="Four proposed steps">
-  <article class="info-card step-card">
-    <span class="step-number">1</span>
-    <h2>Select your appliance</h2>
-    <p>Choose an appliance such as a washing machine, refrigerator, fan or rice cooker.</p>
-  </article>
-  <article class="info-card step-card">
-    <span class="step-number">2</span>
-    <h2>Describe the problem</h2>
-    <p>In the proposed service, add a photo and describe the issue by text or voice in Sinhala, Tamil or English.</p>
-  </article>
-  <article class="info-card step-card">
-    <span class="step-number">3</span>
-    <h2>Share and compare</h2>
-    <p>AI would prepare a repair request to share with a technician. Compare the technician's quotation with a replacement price.</p>
-  </article>
-  <article class="info-card step-card">
-    <span class="step-number">4</span>
-    <h2>Save repair details</h2>
-    <p>The proposed Digital Repair Passport would help you keep a record of repairs, maintenance and available warranty information.</p>
-  </article>
-</section>
-<section class="note-panel">
-  <h2>Important to know</h2>
-  <p>AI would help explain the problem, not replace a qualified technician. This website does not diagnose appliances, upload photos or arrange repairs.</p>
-  <a class="text-link" href="why-fixfirst.html">Read about the idea &rarr;</a>
-</section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p><strong>FixFirst AI</strong> &middot; Repair Before You Replace</p>
-      <p>Diploma assignment &middot; Sri Lanka &middot; Demonstration only</p>
-    </div>
-  </footer>
-</body>
-</html>
-
-
-============================================================
-why-fixfirst.html
-============================================================
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Why FixFirst | FixFirst AI</title>
-  <meta name="description" content="FixFirst AI is a student business concept for household appliance repairs in Sri Lanka.">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="FixFirst AI home">
-        <span class="logo-mark" aria-hidden="true">F<span>+</span></span>
-        <span>FixFirst <span class="logo-ai">AI</span><small>Repair Before You Replace</small></span>
-      </a>
-      <nav aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="why-fixfirst.html" class="active" aria-current="page">Why FixFirst</a>
-          <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="notice"><strong>Student project:</strong> FixFirst AI is a student business concept for Sri Lanka. It has not been launched.</div>
-<section class="page-heading">
-  <p class="eyebrow">THE BUSINESS IDEA</p>
-  <h1>Why FixFirst?</h1>
-  <p>FixFirst AI is designed around the needs of Sri Lankan households who want simple, affordable ways to explore appliance repairs.</p>
-</section>
-<section class="card-grid" aria-label="Proposed benefits">
-  <article class="info-card">
-    <h2>Understand repair costs</h2>
-    <p>Comparing quotations with replacement prices may help households plan their spending.</p>
-  </article>
-  <article class="info-card">
-    <h2>Reduce communication difficulties</h2>
-    <p>Proposed Sinhala, Tamil and English support could make it easier to explain faults to technicians.</p>
-  </article>
-  <article class="info-card">
-    <h2>Encourage repair and reuse</h2>
-    <p>Repairing suitable appliances instead of replacing them may help reduce unnecessary waste.</p>
-  </article>
-</section>
-<section class="two-columns section">
-  <article class="note-panel">
-    <h2>Proposed business model</h2>
-    <p>Basic features would be free for households. Repair businesses may pay for optional business features in the future.</p>
-    <p>No subscriptions, bookings or payments are available on this website.</p>
-  </article>
-  <article class="note-panel">
-    <h2>Trust and safety</h2>
-    <p>Accurate information, clear quotations and personal data protection are important design goals.</p>
-    <p>All repair decisions should be confirmed with a qualified technician.</p>
-  </article>
-</section>
-<div class="actions"><a class="button" href="contact.html">View the contact demonstration</a></div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p><strong>FixFirst AI</strong> &middot; Repair Before You Replace</p>
-      <p>Diploma assignment &middot; Sri Lanka &middot; Demonstration only</p>
-    </div>
-  </footer>
-</body>
-</html>
-
-
-============================================================
-contact.html
-============================================================
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact | FixFirst AI</title>
-  <meta name="description" content="FixFirst AI is a student business concept for household appliance repairs in Sri Lanka.">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="FixFirst AI home">
-        <span class="logo-mark" aria-hidden="true">F<span>+</span></span>
-        <span>FixFirst <span class="logo-ai">AI</span><small>Repair Before You Replace</small></span>
-      </a>
-      <nav aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="why-fixfirst.html">Why FixFirst</a>
-          <a href="contact.html" class="active" aria-current="page">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="notice"><strong>Student project:</strong> FixFirst AI is a student business concept for Sri Lanka. It has not been launched.</div>
-<section class="page-heading">
-  <p class="eyebrow">STUDENT WEBSITE DEMONSTRATION</p>
-  <h1>Contact</h1>
-  <p>This page shows what a future contact page could look like.</p>
-</section>
-<div class="contact-grid">
-  <section class="info-card contact-card">
-    <h2>Contact form example</h2>
-    <p id="form-note" class="small">Demonstration only. All fields and the button are disabled. No information can be entered, collected, stored or sent by this form.</p>
-    <form aria-describedby="form-note" autocomplete="off">
-      <fieldset disabled>
-        <legend class="small">Sample fields</legend>
-        <label for="name">Your name</label>
-        <input id="name" type="text" placeholder="Name (example only)">
-        <label for="email">Your email</label>
-        <input id="email" type="email" placeholder="Email (example only)">
-        <label for="message">Your message</label>
-        <textarea id="message" rows="4" placeholder="Message (example only)"></textarea>
-        <button class="button" type="button" disabled>Send message (disabled)</button>
-      </fieldset>
-    </form>
-  </section>
-  <aside class="note-panel">
-    <h2>About this project</h2>
-    <p><strong>Business:</strong> FixFirst AI</p>
-    <p><strong>Target market:</strong> Sri Lanka</p>
-    <p><strong>Status:</strong> Student business concept. Not launched.</p>
-    <p>There is no active customer support team or repair booking service for this project.</p>
-    <a class="text-link" href="index.html">Return to home &rarr;</a>
-  </aside>
-</div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p><strong>FixFirst AI</strong> &middot; Repair Before You Replace</p>
-      <p>Diploma assignment &middot; Sri Lanka &middot; Demonstration only</p>
-    </div>
-  </footer>
-</body>
-</html>
-
-
-============================================================
-style.css
-============================================================
-/* FixFirst AI - shared stylesheet for all four pages */
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  background: #f5f8f7;
-  color: #243b49;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.container {
-  width: 92%;
-  max-width: 1050px;
-  margin: 0 auto;
-}
-
-.site-header {
-  background: #183B56;
-  color: white;
-}
-
-.header-inner, .footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 18px 0;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: white;
-  text-decoration: none;
-  font-size: 23px;
-  font-weight: bold;
-  line-height: 1.2;
-}
-
-.logo-mark {
-  display: inline-block;
-  background: #26966A;
-  color: white;
-  border-radius: 9px;
-  padding: 10px 12px;
-  font-size: 25px;
-}
-
-.logo-mark span, .logo-ai {
-  color: #F4A340;
-}
-
-.logo small {
-  display: block;
-  font-size: 11px;
-  font-weight: normal;
-  color: #f1f5f7;
-  margin-top: 4px;
-}
-
-nav {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  text-decoration: none;
-  font-size: 14px;
-  color: white;
-  padding: 9px 12px;
-  border-radius: 5px;
-}
-
-nav a:hover, nav a.active {
-  background: #F4A340;
-  color: #183B56;
-}
-
-a:focus-visible, button:focus-visible {
-  outline: 3px solid #F4A340;
-  outline-offset: 3px;
-}
-
-main {
-  flex: 1;
-  padding: 24px 0 40px;
-}
-
-.notice {
-  border-left: 4px solid #F4A340;
-  background: #fff3df;
-  color: #183B56;
-  padding: 11px 15px;
-  font-size: 14px;
-  margin-bottom: 26px;
-  border-radius: 3px;
-}
-
-.hero, .two-columns, .contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  align-items: start;
-}
-
-.hero {
-  grid-template-columns: 1.25fr 1fr;
-  padding: 32px;
-  background: white;
-  border-radius: 12px;
-  border: 1px solid #dce5e1;
-  align-items: center;
-}
-
-h1, h2, h3 {
-  color: #183B56;
-  line-height: 1.25;
-  margin: 0 0 12px;
-}
-
-h1 {
-  font-size: 42px;
-}
-
-h2 {
-  font-size: 23px;
-}
-
-h3 {
-  font-size: 20px;
-}
-
-p {
-  margin: 0 0 14px;
-}
-
-p:last-child {
-  margin-bottom: 0;
-}
-
-.eyebrow {
-  color: #217653;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 0.8px;
-  margin-bottom: 12px;
-}
-
-.example-panel {
-  background: #e9f5ef;
-  border: 1px solid #c9e6d8;
-  border-radius: 10px;
-  padding: 22px;
-}
-
-.price-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid #c9e6d8;
-}
-
-.price-row strong {
-  color: #183B56;
-  white-space: nowrap;
-}
-
-.small {
-  font-size: 13px;
-  color: #4c626d;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.button {
-  display: inline-block;
-  background: #26966A;
-  color: #102c20;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: bold;
-  padding: 11px 17px;
-  border: 1px solid #26966A;
-  border-radius: 6px;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.button:hover {
-  background: #b9e3d1;
-}
-
-.button.secondary {
-  background: white;
-  border-color: #183B56;
-  color: #183B56;
-}
-
-.button.secondary:hover {
-  background: #eef3f6;
-}
-
-.section {
-  margin-top: 30px;
-}
-
-.card-grid, .step-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.info-card, .note-panel {
-  padding: 22px;
-  border-radius: 9px;
-  background: white;
-  border: 1px solid #dce5e1;
-}
-
-.info-card {
-  border-top: 4px solid #26966A;
-}
-
-.info-card h2 {
-  font-size: 21px;
-}
-
-.page-heading {
-  max-width: 760px;
-  margin: 0 0 25px;
-}
-
-.step-grid {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.step-number {
-  display: inline-block;
-  background: #F4A340;
-  color: #183B56;
-  border-radius: 50%;
-  width: 34px;
-  height: 34px;
-  line-height: 34px;
-  text-align: center;
-  font-weight: bold;
-  margin-bottom: 14px;
-}
-
-.note-panel {
-  background: #e9f5ef;
-  border-color: #c9e6d8;
-}
-
-.step-grid + .note-panel {
-  margin-top: 22px;
-}
-
-.text-link {
-  color: #176546;
-  font-weight: bold;
-}
-
-.contact-grid {
-  grid-template-columns: 1.25fr 1fr;
-}
-
-fieldset {
-  padding: 0;
-  margin: 0;
-  border: 0;
-  min-width: 0;
-}
-
-legend {
-  padding: 0;
-  margin-bottom: 7px;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin: 10px 0 5px;
-  color: #183B56;
-}
-
-input, textarea {
-  display: block;
-  width: 100%;
-  font: inherit;
-  border: 1px solid #cbd6db;
-  padding: 10px 12px;
-  border-radius: 5px;
-  background: #f3f5f5;
-  color: #52616a;
-  opacity: 1;
-}
-
-input::placeholder, textarea::placeholder {
-  color: #687780;
-  opacity: 1;
-}
-
-button:disabled {
-  margin-top: 16px;
-  background: #dfe5e5;
-  border-color: #cbd6db;
-  color: #465860;
-  cursor: not-allowed;
-}
-
-.site-footer {
-  background: #183B56;
-  color: white;
-  font-size: 13px;
-}
-
-.site-footer p {
-  margin: 0;
-}
-
-/* Mobile layout: stack the columns and allow navigation to wrap. */
-@media (max-width: 700px) {
-  .header-inner, .footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  nav {
-    width: 100%;
-    gap: 4px;
-  }
-
-  nav a {
-    padding: 8px;
-  }
-
-  h1 {
-    font-size: 32px;
-  }
-
-  .hero, .card-grid, .step-grid, .two-columns, .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero, .info-card, .note-panel, .example-panel {
-    padding: 18px;
-  }
-}
